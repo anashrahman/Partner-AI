@@ -1,0 +1,40 @@
+.goal-page{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    height:100%;
+}
+
+.goal-page h1{
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.goal-page p{
+    color:#cbd5e1;
+    margin-bottom:40px;
+}
+
+.goal-buttons{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    width:350px;
+}
+
+.goal-buttons button{
+    padding:18px;
+    border:none;
+    border-radius:15px;
+    background:#2563eb;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.goal-buttons button:hover{
+    background:#1d4ed8;
+}

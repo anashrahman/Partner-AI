@@ -1,0 +1,23 @@
+.dashboard-card{
+    background:#1f2937;
+    border-radius:16px;
+    padding:20px;
+    color:white;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-4px);
+    background:#2563eb;
+}
+
+.dashboard-card h3{
+    font-size:16px;
+    color:#cbd5e1;
+    margin-bottom:10px;
+}
+
+.dashboard-card h2{
+    font-size:30px;
+}
