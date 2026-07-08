@@ -81,12 +81,19 @@ async function apiRequest<T>(
 // ===================================
 // Business APIs
 // ===================================
-
+export interface BusinessResponse {
+    id: number;
+    business_name: string;
+    industry: string;
+    country: string;
+    currency: string;
+    owner_id: number;
+}
 export async function createBusiness(
     data: unknown
-): Promise<ApiResponse<unknown>> {
+): Promise<ApiResponse<BusinessResponse>> {
 
-    return apiRequest<ApiResponse<unknown>>(
+    return apiRequest<ApiResponse<BusinessResponse>>(
         `${API_URL}/api/business/create`,
         {
             method: "POST",
@@ -190,9 +197,37 @@ export async function analyzeBusiness(
 
 }
 
+export interface AIHistory {
+
+    month: string;
+
+    year: number;
+
+    revenue: number;
+
+    expense: number;
+
+    profit: number;
+
+}
+
 export interface AIAnalysis {
 
     business_name: string;
+
+    industry: string;
+
+    country: string;
+
+    currency: string;
+
+    revenue: number;
+
+    expense: number;
+
+    profit: number;
+
+    profit_margin: number;
 
     score: number;
 
@@ -200,13 +235,14 @@ export interface AIAnalysis {
 
     recommendation: string[];
 
-}
+    history: AIHistory[];
 
+}
 export async function getAIAnalysis(
     businessId: number
-): Promise<ApiResponse<AIAnalysis>> {
+): Promise<AIAnalysis> {
 
-    return apiRequest<ApiResponse<AIAnalysis>>(
+    return apiRequest<AIAnalysis>(
         `${API_URL}/api/ai/analyze/${businessId}`,
         {
             headers: authHeaders(),
@@ -220,7 +256,8 @@ export async function getAIAnalysis(
 // ===================================
 
 export async function sendMessage(
-    message: string
+    message: string,
+    businessId: number
 ): Promise<{ reply: string }> {
 
     return apiRequest<{ reply: string }>(
@@ -230,11 +267,12 @@ export async function sendMessage(
             headers: authHeaders(),
             body: JSON.stringify({
                 message,
+                business_id: businessId,
             }),
         }
     );
 
-}  
+}
 // ===================================
 // Dashboard APIs
 // ===================================
@@ -381,6 +419,35 @@ export async function deleteBusiness(
         {
             method: "DELETE",
             headers: authHeaders(),
+        }
+    );
+
+} 
+
+// ===================================
+// Business Data APIs
+// ===================================
+
+export interface BusinessDataPayload {
+    revenue: number;
+    expenses: number;
+    sales: number;
+    customers: number;
+    employees: number;
+    products: number;
+}
+
+export async function saveBusinessData(
+    businessId: number,
+    data: BusinessDataPayload
+): Promise<ApiResponse<unknown>> {
+
+    return apiRequest<ApiResponse<unknown>>(
+        `${API_URL}/api/business/${businessId}/data`,
+        {
+            method: "POST",
+            headers: authHeaders(),
+            body: JSON.stringify(data),
         }
     );
 

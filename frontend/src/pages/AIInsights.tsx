@@ -81,18 +81,12 @@ async function loadAIAnalysis(
 
         setLoading(true);
 
-        const result: any =
+        const result =
             await getAIAnalysis(
                 businessId
             );
 
-        if (result.success) {
-
-            setAnalysis(
-                result.data
-            );
-
-        }
+        setAnalysis(result);
 
     } catch (error) {
 

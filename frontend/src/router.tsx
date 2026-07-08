@@ -10,24 +10,10 @@ import AIChat from "./pages/AIChat";
 import BusinessSelector from "./pages/BusinessSelector";
 import BusinessSetupWizard from "./pages/BusinessSetupWizard";
 import MyBusinesses from "./pages/MyBusinesses";
+import AIAnalysisPage from "./pages/AIAnalysis";
 
 // Temporary AI Analysis Page
-function Analysis() {
-    return (
-        <div
-            style={{
-                padding: "40px",
-                fontSize: "28px",
-                fontWeight: "bold",
-            }}
-        >
-            🤖 AI Analysis
-            <br />
-            <br />
-            Coming Soon...
-        </div>
-    );
-}
+
 
 function ProtectedRoute({
     children,
@@ -109,13 +95,13 @@ const router = createBrowserRouter([
         ),
     },
     {
-        path: "/analysis",
-        element: (
-            <ProtectedRoute>
-                <Analysis />
-            </ProtectedRoute>
-        ),
-    },
+    path: "/analysis",
+    element: (
+        <ProtectedRoute>
+            <AIAnalysisPage />
+        </ProtectedRoute>
+    ),
+},
     {
         path: "*",
         element: (

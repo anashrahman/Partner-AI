@@ -175,11 +175,21 @@ const selectedBusinessType =
 
             if (result.success) {
 
-                alert("✅ Business Created Successfully!");
+        const businessData = result.data as { id: number };
 
-                navigate("/dashboard");
+localStorage.setItem(
+    "businessId",
+    businessData.id.toString()
+);
 
-            } else {
+    alert("✅ Business Created Successfully!");
+
+    navigate("/dashboard");
+
+}
+            
+
+                else {
 
                 alert(
 

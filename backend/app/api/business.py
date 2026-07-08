@@ -143,3 +143,5 @@ def delete_business(
         "success": True,
         "message": "Business deleted successfully.",
     }
+    
+    

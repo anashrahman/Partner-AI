@@ -12,8 +12,8 @@ function AIChat() {
     const [messages, setMessages] = useState<Message[]>([
         {
             sender: "ai",
-            text: "👋 Hello! I am Partner AI. How can I help your business today?"
-        }
+            text: "👋 Hello! I am Partner AI. How can I help your business today?",
+        },
     ]);
 
     const [input, setInput] = useState("");
@@ -23,14 +23,26 @@ function AIChat() {
 
         if (!input.trim()) return;
 
+        const businessId = Number(
+            localStorage.getItem("businessId")
+        );
+
+        if (!businessId) {
+
+            alert("Please select a business first.");
+
+            return;
+
+        }
+
         const userMessage = input;
 
-        setMessages(prev => [
+        setMessages((prev) => [
             ...prev,
             {
                 sender: "user",
-                text: userMessage
-            }
+                text: userMessage,
+            },
         ]);
 
         setInput("");
@@ -39,26 +51,29 @@ function AIChat() {
 
         try {
 
-            const result = await sendMessage(userMessage);
+            const result = await sendMessage(
+                userMessage,
+                businessId
+            );
 
-            setMessages(prev => [
+            setMessages((prev) => [
                 ...prev,
                 {
                     sender: "ai",
-                    text: result.reply
-                }
+                    text: result.reply,
+                },
             ]);
 
         } catch (error) {
 
             console.error(error);
 
-            setMessages(prev => [
+            setMessages((prev) => [
                 ...prev,
                 {
                     sender: "ai",
-                    text: "❌ Unable to connect to AI."
-                }
+                    text: "❌ Unable to connect to Partner AI.",
+                },
             ]);
 
         } finally {
@@ -89,9 +104,13 @@ function AIChat() {
                 ))}
 
                 {loading && (
+
                     <div className="ai">
+
                         🤖 Thinking...
+
                     </div>
+
                 )}
 
             </div>
@@ -100,16 +119,24 @@ function AIChat() {
 
                 <input
                     value={input}
-                    onChange={(e) => setInput(e.target.value)}
+                    onChange={(e) =>
+                        setInput(e.target.value)
+                    }
                     placeholder="Ask anything about your business..."
                     onKeyDown={(e) => {
+
                         if (e.key === "Enter") {
+
                             handleSend();
+
                         }
+
                     }}
                 />
 
-                <button onClick={handleSend}>
+                <button
+                    onClick={handleSend}
+                >
                     Send
                 </button>
 
@@ -118,6 +145,7 @@ function AIChat() {
         </div>
 
     );
+
 }
 
 export default AIChat;
